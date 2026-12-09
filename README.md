@@ -1,2 +1,4 @@
 # Grv6Deck
-Pioneer DDJ-GRV6 + Four waveform XDJ-AZ Style Touch display
+Aim is practice coding while creating a working Dj App that will run on a small factor board (pi etc) and MacOs
+
+Pioneer / Alphatheta DDJ-GRV6 + Four waveform XDJ-AZ Style Touch display
