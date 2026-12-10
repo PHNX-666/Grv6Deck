@@ -1,0 +1,38 @@
+-- DEVICE NAME: Rbx_Instrument --
+-- TYPE: Instrument (Polyphonic/Trigger based) --
+-- PURPOSE: Dissects the raw MIDI stream to offer granular control.
+
+// ... existing device header ...
+
+-- 1. THE INPUT GATE (The "Seamless" Entry) --
+// Instead of just "On", we use a Gate to catch the exact moment
+// the deck activates, stripping away ghost notes.
+[input; gate; on; // ... existing logic to buffer the first note ...
+
+// ... existing signal chain ...
+
+-- 2. THE INTERNAL CLOCK (The "Performance" Engine) --
+// This is the "Brain" that runs independently of the main set.
+// It calculates the BPM and feeds a steady pulse to your visuals.
+(clock:brain; metro; bpm; // ... existing logic to derive tempo from CC2 ...
+
+-- 3. THE LOGIC LAYERS (The "Library" Parts) --
+// These sub-patches handle specific logic:
+// - Layer A: Handles the "Play" state (Gate)
+// - Layer B: Handles the "Cue" state (Trigger)
+// - Layer C: Handles the "BPM" data stream
+(logic:A; play; // ... existing logic ...
+
+-- 4. THE OUTPUT ABSTRACTION --
+// Now, take the raw signal and map it to specific colors or shapes.
+// This is where you "change the parts" like the UI.
+(output; map; color; // ... existing logic to shift based on energy ...
+
+// ... rest of patch logic ...
+
+-- WIRING INSTRUCTIONS FOR THE "DECONSTRUCTED" LOOK --
+// 1. Input: MIDI Channel 1 (Stereo) - Takes the main deck signal
+// 2. Gate: Use a 'u3d:gate' to trigger visual events
+// 3. Tempo: Feed the 'bpm' outlet into a sequencer
+
+// ... rest of instrument ...

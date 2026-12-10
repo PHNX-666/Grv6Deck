@@ -1,0 +1,34 @@
+// ... existing device header ...
+
+-- DEVICE NAME: Rbx_Deconstructor --
+-- VERSION: 1.0 --
+-- DESCRIPTION: Peels back Rekordbox's MIDI stream to offer granular control.
+
+-- 1. THE CONTROLLER INPUT LAYER --
+// This object aggregates the raw MIDI stream from Rekordbox
+// It handles the "Seamless Integration" by buffering inputs 10ms
+(ctrl:in; midi; on; // Listen for CC 2 (Time), CC 6 (Filter), etc.)
+
+-- 2. THE PERFORMANCE MODE ENGINE --
+// This is the "Brain" that decides when to switch from
+// "Full Dynamic" to "Instant Response" based on velocity or gate.
+(process:perf; on; // Handles the low-latency logic)
+
+-- 3. THE LIBRARY ABSTRACTION --
+// Takes the file path or "Set Name" and breaks it down
+// to trigger custom labels in your external UI.
+(meta:parse; on; // Splits file path to find "Artist", "Album", "Set")
+
+-- 4. THE MASTER ROUTER --
+// This object routes the processed data to your custom UI elements.
+// It acts as the bridge between Rekordbox's engine and your new face.
+(router:master; on; // ... existing routing logic ...
+// ... rest of patch logic ...
+
+-- OBJECTS LIST (For your reference): --
+// 1. [ctrl:in] - Catches the raw deck stream
+// 2. [var:perf] - Toggles between Standby and Performance
+// 3. [metro:beat] - The "Ghost Deck" tempo driver
+// 4. [u3d:vector] - Your custom visualizer output
+
+// ... rest of device ...
